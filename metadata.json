@@ -1,0 +1,10 @@
+{
+  "name": "ShambaSmart AI",
+  "description": "An agricultural assistant for small-scale farmers in Kenya and East Africa, providing AI-powered crop diagnosis and practical farming advice.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation",
+    "microphone",
+    "notifications"
+  ]
+}

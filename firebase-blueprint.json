@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A chat session between a farmer and the AI",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the farmer" },
+        "title": { "type": "string", "description": "A short summary of the chat" },
+        "lastUpdated": { "type": "string", "format": "date-time" },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": { "type": "string", "enum": ["user", "model"] },
+              "text": { "type": "string" },
+              "image": { "type": "string", "description": "Base64 image data if present" }
+            }
+          }
+        }
+      },
+      "required": ["userId", "messages", "lastUpdated"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Personalized information about the farmer",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the farmer" },
+        "location": { "type": "string", "description": "Farmer's location (e.g., Nakuru, Kenya)" },
+        "crops": { "type": "array", "items": { "type": "string" }, "description": "Typical crops grown" },
+        "farmSize": { "type": "number", "description": "Size of the farm" },
+        "farmUnit": { "type": "string", "enum": ["acres", "hectares"], "description": "Unit of measurement for farm size" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "location", "crops", "farmSize", "farmUnit", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Collection of farming conversations"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual user profile data"
+    }
+  }
+}
